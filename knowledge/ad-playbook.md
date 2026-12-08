@@ -1,6 +1,6 @@
 # Ad playbook
 
-The living knowledge base for every ad edit. The `ugc-ad-studio` skill reads this file before each edit and adds what it learned after. A weekly research task adds new findings from the web.
+The living knowledge base for every ad edit, in any editor (CapCut, Premiere, DaVinci, Remotion with Claude…). Montik is no longer used (Dec 2026); write everything editor-neutral: timings in seconds/frames, layout in px or % of a 1080×1920 frame. A weekly research task adds new findings from the web.
 
 Rules for this file:
 - Every outside finding has a source link and the month it was found.
@@ -51,7 +51,7 @@ Survival data means the ad ran long, not proven sales.
 - **Caption line length:** two lines max, about 32–42 characters per line. [Promptsrush, Oct 2026](https://promptsrush.com/blog/how-to-edit-videos-with-claude)
 - **Copyable-hands framing:** routine filmed from behind or over the shoulder so viewers can copy the hand moves (median 40× in beauty this week); pairs with ❌/✅ stamps locked to the cut between wrong and right. [Volume, Nov 2026 (vendor)](https://tryvolume.app/working/beauty)
 - **Feature cascade:** in the 28 s collagen ad above, 5–6 product facts land in ~6 s (11–17 s), roughly one per second. Build it as accumulating cards, one word-pair per fact, stacked and then cleared on the next spoken beat. [Heista decode (vendor)](https://www.heista.co/decode/micro-ingredients-voiceover-broll-contradiction-hook)
-- **Reels template from an open ad skill:** 4 scenes Hook → Problem → Solution → CTA at 15–60 s; safe zone 285 px top / 400 px bottom on 1080×1920. Montik's own rule (top 14 %, bottom 35 %) is stricter at the bottom; keep Montik's. [remotion-ads skill listing, Aug 2026, found Nov 2026](https://claudemarketplaces.com/skills/maartenlouis/remotion-ads/remotion-ads)
+- **Reels template from an open ad skill:** 4 scenes Hook → Problem → Solution → CTA at 15–60 s; safe zone 285 px top / 400 px bottom on 1080×1920. Our rule (top 14 %, bottom 35 %) is stricter at the bottom; keep ours. [remotion-ads skill listing, Aug 2026, found Nov 2026](https://claudemarketplaces.com/skills/maartenlouis/remotion-ads/remotion-ads)
 - **Word-pop timing:** start each word's pop ~50 ms (1–2 frames at 30 fps) before its audio transient, 1–3 words per burst, one easing curve for all captions, ~80 % white/light text with one highlight colour. Vendor advice; the "78.6 % of 13.5M clips use word-by-word captions" figure is secondhand. [KreateFlo, Oct 2026 (vendor)](https://kreateflo.com/blog/can-word-by-word-caption-animation-keep-viewers-hooked)
 - **Caption reveal modes to pick from per edit:** group all at once, cumulative words, cumulative lines, single word centre-screen, active highlight; plus a stacked 3–5-word block with one word ~2× size, and soft blur-in with a small upward drift. Exit is usually none (next phrase replaces). [Captyne, Nov 2026 (vendor)](https://captyne.com/blog/kinetic-typography-captions-explained)
 
@@ -73,7 +73,7 @@ Survival data means the ad ran long, not proven sales.
 - **Study a competitor ad with Claude:** `/watch` (bradautomates/claude-video, MIT) turns a link or file into ~1 frame per second plus a timestamped transcript, so Claude can write a beat sheet of a reference ad. Claude Code only. Also `claude-motion` (MIT, on Remotion): motion rules, click/whoosh sound engine, and a self-check loop on rendered frames. [Keyframes, 21 Nov 2026 (vendor)](https://getkeyframes.com/blogs/guides/claude-video-skills)
 - **HyperFrames (HeyGen, Apache-2.0):** HTML-based alternative to Remotion with ~450 blocks, no render fees, a `/remotion-to-hyperframes` port and a "reverse any video" skill that rebuilds a TikTok/Reel as an editable project. Vendor ranks itself #1; page also says Remotion's hosted MCP closed 26 Oct 2026 (use `/remotion-docs`). [HyperFrames blog, 15 Nov 2026 (vendor)](https://hyperframes.studio/blog/best-claude-code-skills-for-video)
 - **Model specs, Nov 2026:** Gemini Omni 1.2 Flash 15 s (extendable to 30 s) with native audio and lip-sync; Veo 3.1 on Vertex 8 s, up to 4K (Preview closed 22 Oct); Runway Gen-4.5 via API 10 s at 720p, no audio; LTX-2.5 up to 4K. Commercial terms not stated, check each maker. [Prodigi Connect, Nov 2026 (vendor)](https://prodigiconnect.ai/ai-video-model-update-november-2026/)
-- **Claude Motion for ads, Dec 2026 view:** still no footage, no music/SFX/voice-over, no API or batch renders, Team/Enterprise beta. Author recommends his own JsonCut MCP (templates from CSV/API, Pexels/Openverse stock) for variants (author-affiliated). For us: keep Remotion + Montik for UGC, Motion only for end cards. [dev.to, 2 Dec 2026 (vendor)](https://dev.to/kesimo/stop-using-claude-motion-for-marketing-videos-do-this-instead-14hp)
+- **Claude Motion for ads, Dec 2026 view:** still no footage, no music/SFX/voice-over, no API or batch renders, Team/Enterprise beta. Author recommends his own JsonCut MCP (templates from CSV/API, Pexels/Openverse stock) for variants (author-affiliated). For us: keep a real editor + Remotion for UGC, Motion only for end cards. [dev.to, 2 Dec 2026 (vendor)](https://dev.to/kesimo/stop-using-claude-motion-for-marketing-videos-do-this-instead-14hp)
 - **Model changes, late Nov–Dec 2026:** Google Flow retired Veo 3.1 Fast/Quality and Omni 1.1 on 5 Dec; Omni 1.2 Flash's uploaded-video editing/extension is unavailable in the EEA, Switzerland and UK, so not usable from Slovenia; Kling 4.0 and MiniMax H3 take opening + closing images (start on a real frame, end on the packshot); Seedance 2.5 added 4K text-to-video. [Magic Hour tracker, Dec 2026 (vendor)](https://magichour.ai/blog/ai-video-model-release-tracker-2026)
 
 ### Metrics to judge a cut (Meta and TikTok, 2026)
@@ -117,11 +117,10 @@ Survival data means the ad ran long, not proven sales.
 
 ## 2. Production lessons (our own edits)
 
-Montik and Remotion
-- Graphics go on two tracks: transparent WebM VP9 = PREVIEW (editor only; exports as black), ProRes 4444 parts under 100 MB = EXPORT (exports correctly; browsers can't play it). Before export: PREVIEW hidden, EXPORT on.
-- Montik drops the last frame of a video file. ProRes parts overlap by 6 frames, and each clip starts 0.1 s before its join with `in` 0.1, so no clip reaches its file's last frame.
-- Montik HTML overlays can't fetch files and have a size limit; a full Remotion bundle can't run inside one.
-- Montik's "dissolve" is a grainy pixel effect; use "fade".
+Remotion graphics in any editor
+- Render overlays with alpha as ProRes 4444 (safest import in Premiere/DaVinci/most editors); transparent WebM VP9 is fine for browser previews but some editors show it as black.
+- Split long overlay renders into parts that overlap by a few frames, so a dropped last frame at a join never shows a gap.
+- Use a plain fade for crossfades; check that the editor's "dissolve" is not a grainy/pixel effect.
 - All text and graphics inside the centred 1:1 square (y 420–1500 on 1080×1920).
 
 Cutting and audio
@@ -145,31 +144,31 @@ Design
 - Locked rings/arrows on product details only on tripod shots (check frames at start and end of the beat that the object does not move).
 - Graphics amplify claims: show only authorised wording (e.g. EU 432/2012 vitamin C claim) in callouts; leave unauthorised benefits the creator says in the spoken captions only.
 
-- Users may delete the EXPORT track or unhide PREVIEW when the editor shows graphics frozen: always re-check the tracks before exporting and tell the user the rule again.
+- Before exporting, check that the overlay track is the final-quality render, not a preview proxy.
 
 Depth ("text behind the person")
-- Needs the original footage file: Montik exports and media cannot be downloaded from the sandbox (401). Ask the user early to drop the source file into the connected folder.
+- Needs the original camera file, not an export: ask for the source footage early.
 - BiRefNet runs out of memory in the 6 GB sandbox; u2net_human_seg (person) + isnet-general-use (held objects) + guided-filter edges works on CPU. Script: `remotion/scripts/depth_matte.py`.
 - Compose so the person covers only the end of one wide letter (a T or O), never the middle of the hero word.
 
 Sourcing
-- Pixabay/Pexels pages and CDNs are blocked from the sandbox shell and WebFetch; Montik `import_media` can still pull a public file URL server-side.
+- Pixabay/Pexels pages and CDNs are blocked from the cloud sandbox shell and WebFetch; download stock yourself and drop it in.
 
 ---
 
 ## 3. Ideas to test next
-- January "routine reset" hook for Biostile collagen (run 26 Dec–15 Jan): creator's face at frame 0, line like "Tri tedni sladic, potovanj in premalo spanja. Začni tukaj." over an existing body; in Montik `make_slot` on the hook and swap only the hook and end card, so the body stays one asset.
-- Split-screen symptom opener (Florastor pattern): 0–2 s Montik `split_screen`, creator naming the problem left, still packshot right; hard cut to full-frame face on the next word.
+- January "routine reset" hook for Biostile collagen (run 26 Dec–15 Jan): creator's face at frame 0, line like "Tri tedni sladic, potovanj in premalo spanja. Začni tukaj." over an existing body; export the body once and swap only the 0–3 s hook and the end card, so the body stays one asset.
+- Split-screen symptom opener (Florastor pattern): 0–2 s vertical split (two 540×1920 halves), creator naming the problem left, still packshot right; hard cut to full-frame face on the next word.
 - Caption lead: shift every word-pop 2 frames earlier than the transcript word start (Remotion `startFrom` offset) vs. on-word timing; judge by feel on 3 lines, then keep the better one as default.
 - Stacked identity caption (Arrae pattern): two static lines "Za tiste, ki …" / "Začni z …" at 0–2.5 s, second line 6 frames after the first, then switch to normal captions.
 - Length bands: cut a 36–45 s version and an 85–110 s long demo from the same footage; avoid 50–75 s.
 - Collagen contradiction cut (28–30 s): face at frame 0 + "Stop buying collagen…" line, ❌ stamp on a generic tub; at the "five peptides" beat, accumulating cards one fact per second (Remotion, 6 frames in, hold until the next spoken fact); product cutout + CTA in the last 3 s. Only authorised claim wording on cards.
 - Motion-blurred B-roll whips: replace hard cuts between B-roll shots with `TransitionSeries` slide + `motionBlur` (8–10 frames), keep hard cuts on talking-head jumps; compare hold rate.
-- Reference-ad beat sheet: run `/watch` on a competitor ad, paste its beats as Montik markers (`add_marker`) on our timeline before cutting, so the edit copies the structure, not the look.
+- Reference-ad beat sheet: run `/watch` on a competitor ad, paste its beats as timeline markers before cutting, so the edit copies the structure, not the look.
 - Long uncut demo: one 15–25 s mixing/applying shot with captions only (Needed pattern) vs. our 2–3 s cut rhythm, same hook.
-- Result-first hook (Volume format): 0–1.5 s macro of the finished glow/texture with the creator's voice already talking, hard cut on a word to bare skin "step one". Montik: `make_slot` on the hook, add this as a take next to the face-first take; keep face visible by 1.5 s.
+- Result-first hook (Volume format): 0–1.5 s macro of the finished glow/texture with the creator's voice already talking, hard cut on a word to bare skin "step one". Export as a second hook version next to the face-first one; keep the face visible by 1.5 s.
 - ❌/✅ mistake-fix beat: Remotion stamp component (scale 0→1.15→1 over 8 frames, 2-frame shake on ❌), red on the wrong-way shot, green on the fix, each stamp starting on the cut and held ≥1.2 s.
-- Screenshot-able product cutout: `remove_background` on the packshot, pop it in on the spoken product name with 2–3 ingredient labels around it, held 2.5 s still (no drift) so it can be screenshotted.
+- Screenshot-able product cutout: background-removed packshot (PNG with alpha), pop it in on the spoken product name with 2–3 ingredient labels around it, held 2.5 s still (no drift) so it can be screenshotted.
 - Unbroken macro proof: replace the 3 fast proof cuts with one 3–4 s uncut macro of the product on skin; judge by hold rate.
 - Collagen "authority anchor" opener: frame 0 creator's face holding the jar, first line is a credential or study fact, lo-fi bottom-third captions (no kinetic type), hands-using-product B-roll by 2 s.
 - Product detail zoom with Remotion `magnify()` on the label/ingredient for 1.2–1.5 s instead of a ring callout; works on handheld shots where locked rings fail.
@@ -189,6 +188,7 @@ Sourcing
 ---
 
 ## Superseded
+- Montik (Dec 2026): no longer used. Montik-only lessons dropped (its last-frame drop, HTML overlay limits, PREVIEW/EXPORT track pair, server-side import); general versions kept in section 2.
 - "Veo 3.1 … good for ending on a packshot" (AI product shots): Veo 3.1 Fast/Quality left Google Flow on 5 Dec 2026; use Kling 4.0 opening/closing-image mode for packshot endings unless Veo is reached via Vertex/API (Dec 2026).
 - "Gemini Omni 1.2 Flash … native audio and lip-sync" (model specs): its uploaded-video editing and extension are blocked in the EEA/CH/UK, so treat it as unavailable for our footage (Dec 2026).
 - "Release notes after v4.0.543 not checked" (Remotion section): checked 30 Nov 2026, latest v4.0.547.
@@ -200,6 +200,7 @@ Sourcing
 ---
 
 ## Research log
+- 2026-12-08: made the playbook editor-neutral on user request (Montik no longer used).
 - 2026-12-07: weekly research. Added Heista supplement decode averages and openers (Grüns, Magic Mind, Hyro), APXlab length bands, TGM cover-frame swipe file, QuickAds holiday/January hooks and asset lifespans, word-pop timing and caption reveal modes, Claude Motion limits for ads, Dec model changes (Flow retirements, Omni EEA block), Remotion v4.0.548. Still no frame-level visual teardowns of named paid ads.
 - 2026-11-30: weekly research. Added Heista spoken-track beat sheets (Micro Ingredients contradiction, Collagen Co. identity hook, Needed slow demo), K-beauty hooks, feature-cascade cards, remotion-ads template, /watch, claude-motion, HyperFrames, Nov model specs, Remotion v4.0.544–547 (motion blur, whisper, Elements skill). Heista decodes describe speech only; no frame-level visual teardowns found again.
 - 2026-11-23: weekly research. Added Volume beauty breakout formats (result-first, ❌/✅, doubter quote, macro proof, cutouts), Sprites collagen run-time data, ChatCut motion prompt spec and skill licences, Remotion interactive Studio post, LongCat Avatar / MOSS AnyPaint; FLUX 3 moved to Superseded. No fresh frame-timed teardowns of named paid ads found this week.
